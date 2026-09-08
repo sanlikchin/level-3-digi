@@ -1,0 +1,1 @@
+﻿SELECT p.FirstName, p.LastName, p.Positions, p.YearGroup, h.House, t.Team FROM tblPlayer p LEFT JOIN tblHouse h ON p.HouseId = h.HouseId LEFT JOIN tblTeam t ON p.TeamId = t.TeamId ORDER BY h.House, p.LastName, p.FirstName;
