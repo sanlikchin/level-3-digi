@@ -1,0 +1,4 @@
+﻿CREATE TABLE tblHouse(
+    HouseId INT PRIMARY KEY IDENTITY(1,1),
+    House VARCHAR(100)
+);
