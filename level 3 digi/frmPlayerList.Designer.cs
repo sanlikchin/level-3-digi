@@ -34,6 +34,7 @@
             btnEditPlayer = new Button();
             btnDelete = new Button();
             btnHome = new Button();
+            btnStats = new Button();
             ((System.ComponentModel.ISupportInitialize)dtvPlayerList).BeginInit();
             SuspendLayout();
             // 
@@ -75,11 +76,11 @@
             // btnEditPlayer
             // 
             btnEditPlayer.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnEditPlayer.Location = new Point(618, 77);
+            btnEditPlayer.Location = new Point(559, 77);
             btnEditPlayer.Name = "btnEditPlayer";
-            btnEditPlayer.Size = new Size(128, 44);
+            btnEditPlayer.Size = new Size(187, 44);
             btnEditPlayer.TabIndex = 3;
-            btnEditPlayer.Text = "Edit Player";
+            btnEditPlayer.Text = "Edit Player Information";
             btnEditPlayer.UseVisualStyleBackColor = true;
             btnEditPlayer.Click += btnEditPlayer_Click;
             // 
@@ -105,11 +106,23 @@
             btnHome.UseVisualStyleBackColor = true;
             btnHome.Click += btnHome_Click;
             // 
+            // btnStats
+            // 
+            btnStats.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnStats.Location = new Point(410, 77);
+            btnStats.Name = "btnStats";
+            btnStats.Size = new Size(143, 44);
+            btnStats.TabIndex = 6;
+            btnStats.Text = "Stats";
+            btnStats.UseVisualStyleBackColor = true;
+            btnStats.Click += btnStats_Click;
+            // 
             // frmPlayerList
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1026, 518);
+            Controls.Add(btnStats);
             Controls.Add(btnHome);
             Controls.Add(btnDelete);
             Controls.Add(btnEditPlayer);
@@ -132,5 +145,6 @@
         private Button btnEditPlayer;
         private Button btnDelete;
         private Button btnHome;
+        private Button btnStats;
     }
 }
