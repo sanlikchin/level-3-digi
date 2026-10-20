@@ -76,7 +76,12 @@ namespace level_3_digi
 
         }
 
-
+        private void btnSummary_Click(object sender, EventArgs e)
+        {
+            this.Hide();
+            frmSummary form = new frmSummary();
+            form.Show();
+        }
     }
 }
 
