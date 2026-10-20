@@ -35,6 +35,11 @@ namespace level_3_digi
             dataTable.Columns.Add("House");
             dataTable.Columns.Add("Team");
 
+            dataTable.Columns.Add("Played");
+            dataTable.Columns.Add("Goals");
+            dataTable.Columns.Add("Assists");
+            dataTable.Columns.Add("Yellow");
+            dataTable.Columns.Add("Red");
 
             //string connectionString = "Data Source=.;Initial Catalog=sportbd;Integrated Security=True;Encrypt=True;Trust Server Certificate=True";
 
@@ -75,6 +80,12 @@ namespace level_3_digi
                 row["YearGroup"] = player.YearGroup;
                 row["House"] = player.House;
                 row["Team"] = player.Team;
+
+                row["Played"] = player.MatchesPlayed;
+                row["Goals"] = player.Goals;
+                row["Assists"] = player.Assists;
+                row["Yellow"] = player.YellowCards;
+                row["Red"] = player.RedCards;
 
                 dataTable.Rows.Add(row);
             }
@@ -156,6 +167,31 @@ namespace level_3_digi
             this.Hide();
             frmHome form = new frmHome();
             form.Show();
+        }
+
+        private void btnStats_Click(object sender, EventArgs e)
+        {
+            if (dtvPlayerList.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Please select a player first.");
+                return;
+            }
+
+            var val = dtvPlayerList.SelectedRows[0].Cells["PlayerID"].Value?.ToString();
+            if (string.IsNullOrEmpty(val)) return;
+
+            var player = new PlayerRepositories().GetPlayer(int.Parse(val));
+            if (player == null) return;
+
+            frmPlayerStats form = new frmPlayerStats();
+            form.LoadStats(player);
+            if (form.ShowDialog() == DialogResult.OK)
+            {
+                this.Hide();
+
+                var home = Application.OpenForms.OfType<frmHome>().FirstOrDefault();
+                if (home != null) home.Show(); else new frmHome().Show();
+            }
         }
     }
 

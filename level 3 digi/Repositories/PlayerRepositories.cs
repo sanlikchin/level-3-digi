@@ -26,12 +26,19 @@ namespace level_3_digi.Repositories
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
                     connection.Open();
-
-                    string sql = "SELECT p.PlayerId, p.FirstName, p.LastName, p.Positions, p.YearGroup, h.House, t.Team " +
-                "FROM tblPlayer p " +
-                "LEFT JOIN tblHouse h ON p.HouseId = h.HouseId " +
-                "LEFT JOIN tblTeam t ON p.TeamId = t.TeamId " +
-                "ORDER BY p.PlayerId;";
+                    string sql = "SELECT p.PlayerId, p.FirstName, p.LastName, p.Positions, p.YearGroup, h.House, t.Team, " +
+                                 "ISNULL(s.MatchesPlayed, 0), ISNULL(s.Goals, 0), ISNULL(s.Assists, 0), " +
+                                 "ISNULL(s.YellowCards, 0), ISNULL(s.RedCards, 0) " +
+                                 "FROM tblPlayer p " +
+                                 "LEFT JOIN tblHouse h ON p.HouseId = h.HouseId " +
+                                 "LEFT JOIN tblTeam t ON p.TeamId = t.TeamId " +
+                                 "LEFT JOIN tblPlayerStats s ON s.PlayerId = p.PlayerId " +
+                                 "ORDER BY p.PlayerId;";
+                    //    string sql = "SELECT p.PlayerId, p.FirstName, p.LastName, p.Positions, p.YearGroup, h.House, t.Team " +
+                    //"FROM tblPlayer p " +
+                    //"LEFT JOIN tblHouse h ON p.HouseId = h.HouseId " +
+                    //"LEFT JOIN tblTeam t ON p.TeamId = t.TeamId " +
+                    //"ORDER BY p.PlayerId;";
                     using (SqlCommand command = new SqlCommand(sql, connection))
                     {
                         using (SqlDataReader reader = command.ExecuteReader())
@@ -45,10 +52,16 @@ namespace level_3_digi.Repositories
                                 player.LastName = reader.GetString(2);
                                 player.Positions = reader.GetString(3);
                                 player.YearGroup = reader.GetInt32(4);
+
                                
                                 player.House = reader.IsDBNull(5) ? null : reader.GetString(5);
                                 player.Team = reader.IsDBNull(6) ? null : reader.GetString(6);
 
+                                player.MatchesPlayed = reader.GetInt32(7);
+                                player.Goals = reader.GetInt32(8);
+                                player.Assists = reader.GetInt32(9);
+                                player.YellowCards = reader.GetInt32(10);
+                                player.RedCards = reader.GetInt32(11);
                                 players.Add(player);
 
 
@@ -70,7 +83,56 @@ namespace level_3_digi.Repositories
 
         }
 
+        public List<Player> GetPlayersWithStats()
+        {
+            var players = new List<Player>();
 
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    connection.Open();
+
+                    string sql = "SELECT p.PlayerId, p.FirstName, p.LastName, p.Positions, p.YearGroup, h.House, t.Team, " +
+                        "s.MatchesPlayed, s.Goals, s.Assists, s.YellowCards, s.RedCards " +
+                        "FROM tblPlayer p " +
+                        "INNER JOIN tblPlayerStats s ON s.PlayerId = p.PlayerId " +
+                        "LEFT JOIN tblHouse h ON p.HouseId = h.HouseId " +
+                        "LEFT JOIN tblTeam t ON p.TeamId = t.TeamId " +
+                        "ORDER BY p.PlayerId;";
+
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    using (SqlDataReader reader = command.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            Player player = new Player();
+
+                            player.PlayerId = reader.GetInt32(0);
+                            player.FirstName = reader.GetString(1);
+                            player.LastName = reader.GetString(2);
+                            player.Positions = reader.GetString(3);
+                            player.YearGroup = reader.GetInt32(4);
+                            player.House = reader.IsDBNull(5) ? null : reader.GetString(5);
+                            player.Team = reader.IsDBNull(6) ? null : reader.GetString(6);
+                            player.MatchesPlayed = reader.GetInt32(7);
+                            player.Goals = reader.GetInt32(8);
+                            player.Assists = reader.GetInt32(9);
+                            player.YellowCards = reader.GetInt32(10);
+                            player.RedCards = reader.GetInt32(11);
+
+                            players.Add(player);
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.ToString());
+            }
+
+            return players;
+        }
         public Player? GetPlayer(int id)
         {
             try

@@ -19,6 +19,11 @@ namespace level_3_digi.Models
         public int TeamId;
         public string Team;
 
+        public int MatchesPlayed { get; set; }
+        public int Goals { get; set; }
+        public int Assists { get; set; }
+        public int YellowCards { get; set; }
+        public int RedCards { get; set; }
         public class TeamPlayerCount
         {
             public string Team { get; set; } = "";
